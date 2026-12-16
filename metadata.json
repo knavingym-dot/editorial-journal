@@ -1,0 +1,6 @@
+{
+  "name": "Folio & Ink",
+  "description": "An independent editorial blogging platform with user accounts, long-form publishing, and moderated reader discussions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
