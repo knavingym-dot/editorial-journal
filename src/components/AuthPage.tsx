@@ -3,6 +3,7 @@ import { ArrowLeft, Eye, EyeOff, Upload } from 'lucide-react';
 import { ApiError, loginUser, registerUser } from '../api/client';
 import { EDITORIAL_IMAGES } from '../types';
 import type { User } from '../types';
+import { BrandMark } from './BrandMark';
 import { EditorialImage } from './EditorialImage';
 import { UserAvatar } from './UserAvatar';
 
@@ -183,9 +184,9 @@ export function AuthPage({
           <button
             type="button"
             onClick={onBackToLanding}
-            className="font-display text-2xl font-semibold tracking-tight text-stone-900 whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity"
+            className="whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity"
           >
-            Folio &amp; Ink
+            <BrandMark size="md" />
           </button>
           <button
             type="button"

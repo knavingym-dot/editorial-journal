@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { SECTION_META } from '../types';
 import type { User } from '../types';
 import { AvatarDialog } from './AvatarDialog';
+import { BrandMark } from './BrandMark';
 import { UserAvatar } from './UserAvatar';
 
 export type AppView =
@@ -51,13 +52,13 @@ export function Header({
     <>
       <header className="sticky top-0 z-30 bg-[#FEFCE8]/95 backdrop-blur-sm border-b border-stone-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-6">
-          {/* Zone 1: Single-element brand wordmark */}
+          {/* Zone 1: Single-element brand colophon & wordmark */}
           <button
             type="button"
             onClick={() => handleLinkClick(onNavigateHome)}
-            className="font-display text-2xl font-semibold tracking-tight text-stone-900 whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity text-left"
+            className="whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity text-left"
           >
-            Folio &amp; Ink
+            <BrandMark size="md" />
           </button>
 
           {/* Zone 2: Clean single-line section links */}

@@ -10,6 +10,7 @@ import {
 } from './api/client';
 import { ArticleCard, formatShortEditorialDate } from './components/ArticleCard';
 import { AuthPage } from './components/AuthPage';
+import { BrandMark } from './components/BrandMark';
 import { EditorialDeskView } from './components/EditorialDeskView';
 import { EditorialImage } from './components/EditorialImage';
 import { EmptyStateIllustration } from './components/EmptyStateIllustration';
@@ -582,10 +583,8 @@ export default function App() {
   if (authChecking) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FEFCE8] text-stone-600 px-4">
-        <div className="text-center space-y-2">
-          <p className="font-display text-2xl font-semibold text-stone-900">
-            Folio &amp; Ink
-          </p>
+        <div className="text-center space-y-3">
+          <BrandMark size="lg" className="justify-center" />
           <p className="text-xs tracking-wide uppercase text-stone-500">
             Loading magazine edition...
           </p>
@@ -1211,9 +1210,7 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 text-xs text-stone-500">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-display text-lg font-semibold text-stone-900">
-                Folio &amp; Ink
-              </span>
+              <BrandMark size="sm" />
               <span aria-hidden="true">·</span>
               <span>
                 Independent magazine of essays, architecture, print, field

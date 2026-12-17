@@ -73,6 +73,7 @@ export interface PostDetailResponse {
 }
 
 export const EDITORIAL_IMAGES = {
+  brandLogo: '/src/assets/images/folio_ink_logo_1797499166093.jpg',
   landingHero: '/src/assets/images/editorial_architecture_light_1797420119059.jpg',
   authDesk: '/src/assets/images/auth_editorial_desk_1797423080998.jpg',
   emptyState: '/src/assets/images/empty_state_folio_1797423078397.jpg',
