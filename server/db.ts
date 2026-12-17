@@ -1,5 +1,6 @@
 import Database from 'better-sqlite3';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,12 +11,18 @@ const defaultDbPath = path.resolve(process.cwd(), 'data', 'blog.db');
 
 export function resolveDatabasePath(): string {
   const configured = process.env.DATABASE_PATH?.trim();
-  if (!configured) {
-    return defaultDbPath;
+  if (configured) {
+    return path.isAbsolute(configured)
+      ? configured
+      : path.resolve(process.cwd(), configured);
   }
-  return path.isAbsolute(configured)
-    ? configured
-    : path.resolve(process.cwd(), configured);
+
+  // Vercel Serverless Functions mount the project bundle read-only; use /tmp for SQLite
+  if (process.env.VERCEL === '1' || Boolean(process.env.VERCEL_ENV)) {
+    return path.join(os.tmpdir(), 'folio-and-ink', 'blog.db');
+  }
+
+  return defaultDbPath;
 }
 
 let dbInstance: Database.Database | null = null;
@@ -40,6 +47,18 @@ export function getDb(): Database.Database {
   return db;
 }
 
+function resolveMigrationsDir(): string | null {
+  const localDir = path.resolve(__dirname, 'migrations');
+  if (fs.existsSync(localDir)) {
+    return localDir;
+  }
+  const cwdDir = path.resolve(process.cwd(), 'server', 'migrations');
+  if (fs.existsSync(cwdDir)) {
+    return cwdDir;
+  }
+  return null;
+}
+
 export function runMigrations(db: Database.Database = getDb()): string[] {
   db.exec(`
     CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -48,8 +67,8 @@ export function runMigrations(db: Database.Database = getDb()): string[] {
     );
   `);
 
-  const migrationsDir = path.resolve(__dirname, 'migrations');
-  if (!fs.existsSync(migrationsDir)) {
+  const migrationsDir = resolveMigrationsDir();
+  if (!migrationsDir) {
     return [];
   }
 

@@ -82,6 +82,8 @@
      npm run build
      NODE_ENV=production npm start
      ```
+   - **Vercel deployment**:
+     `vercel.json` and `api/index.ts` configure Vercel to build the Vite frontend into `dist/`, route `/api/*` requests to the Express serverless handler (`/api/index.ts`), and rewrite client SPA routes (`/section/*`, `/posts/*`, etc.) to `/index.html`. On Vercel, SQLite automatically uses `/tmp/folio-and-ink/blog.db` because the deployment bundle directory is read-only.
 
 ---
 
@@ -123,6 +125,6 @@
 
 ## Known Limitations
 
-- **Client-side routing fallback**: Deep links like `/section/architecture` or `/posts/12` work via Express in both development (Vite SPA middleware) and production (`npm run build`), provided requests hit the Node server (`server.ts`) rather than a static-only host without SPA fallback rules.
+- **Vercel Serverless Persistence**: On Vercel Serverless Functions (`VERCEL=1`), SQLite runs in `/tmp/folio-and-ink/blog.db` and seeds the 10 contributors and 126 articles automatically on cold start; however, `/tmp` is ephemeral across cold starts and separate serverless instances, so new user registrations or posts on Vercel are temporary unless connected to an external database. Running `npm start` on a persistent Node host keeps `./data/blog.db` permanently on disk.
 - **Image hosting**: Bundled editorial photography is stored locally under `src/assets/images/`; authors supplying external `https://` cover URLs rely on third-party image hosts remaining reachable (the UI gracefully renders a typographic fallback if an external URL fails to load).
 - **Pagination offset stability**: `Load more` uses offset pagination, so if an editor publishes or deletes an article mid-scroll, reloading the feed refreshes page boundaries cleanly.
